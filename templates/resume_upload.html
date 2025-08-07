@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis - AI Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-robot me-2"></i>AI Job Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/resume_upload">
+                            <i class="fas fa-file-upload me-1"></i>Resume Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/career_counseling">
+                            <i class="fas fa-brain me-1"></i>Career Guidance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/job_listings">
+                            <i class="fas fa-search me-1"></i>Find Jobs
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i><span id="userName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-edit me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0">
+                        <h2 class="fw-bold text-primary mb-0">
+                            <i class="fas fa-file-alt me-2"></i>AI Resume Analysis
+                        </h2>
+                        <p class="text-muted mb-0 mt-2">Upload your resume and get instant AI-powered feedback</p>
+                    </div>
+                    <div class="card-body">
+                        <!-- Upload Section -->
+                        <div id="uploadSection">
+                            <div class="row justify-content-center">
+                                <div class="col-md-8">
+                                    <div class="upload-area border-2 border-dashed border-primary rounded p-5 text-center" id="uploadArea">
+                                        <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
+                                        <h4 class="fw-bold mb-3">Upload Your Resume</h4>
+                                        <p class="text-muted mb-4">
+                                            Drag and drop your resume here, or click to browse files.<br>
+                                            Supported formats: PDF, DOCX (Max 5MB)
+                                        </p>
+                                        <input type="file" id="resumeFile" accept=".pdf,.docx" class="d-none">
+                                        <button class="btn btn-primary btn-lg" onclick="document.getElementById('resumeFile').click()">
+                                            <i class="fas fa-folder-open me-2"></i>Choose File
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analysis Section (Hidden initially) -->
+                        <div id="analysisSection" class="d-none">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <!-- Resume Preview -->
+                                    <div class="card border-0 shadow-sm mb-4">
+                                        <div class="card-header bg-white border-0">
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fas fa-eye me-2"></i>Resume Preview
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="resumePreview" class="border rounded p-3 bg-light">
+                                                <!-- Resume content will be displayed here -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- AI Analysis Results -->
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-header bg-white border-0">
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fas fa-robot me-2"></i>AI Analysis Results
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="analysisResults">
+                                                <!-- Analysis results will be displayed here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <!-- File Info -->
+                                    <div class="card border-0 shadow-sm mb-4">
+                                        <div class="card-header bg-white border-0">
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fas fa-info-circle me-2"></i>File Information
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="fileInfo">
+                                                <!-- File info will be displayed here -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Extracted Skills -->
+                                    <div class="card border-0 shadow-sm mb-4">
+                                        <div class="card-header bg-white border-0">
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fas fa-tags me-2"></i>Extracted Skills
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="extractedSkills">
+                                                <!-- Skills will be displayed here -->
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Actions -->
+                                    <div class="card border-0 shadow-sm">
+                                        <div class="card-header bg-white border-0">
+                                            <h5 class="fw-bold mb-0">
+                                                <i class="fas fa-cogs me-2"></i>Actions
+                                            </h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="d-grid gap-2">
+                                                <button class="btn btn-primary" id="analyzeBtn">
+                                                    <i class="fas fa-magic me-2"></i>Analyze Resume
+                                                </button>
+                                                <button class="btn btn-outline-primary" id="saveBtn">
+                                                    <i class="fas fa-save me-2"></i>Save Analysis
+                                                </button>
+                                                <button class="btn btn-outline-secondary" id="uploadNewBtn">
+                                                    <i class="fas fa-upload me-2"></i>Upload New Resume
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading Section -->
+                        <div id="loadingSection" class="d-none">
+                            <div class="text-center py-5">
+                                <div class="spinner-border text-primary mb-3" role="status">
+                                    <span class="visually-hidden">Loading...</span>
+                                </div>
+                                <h4 class="fw-bold">Analyzing Your Resume</h4>
+                                <p class="text-muted">Our AI is processing your resume and generating insights...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap and Resume Upload Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/resume_upload.js') }}"></script>
+</body>
+</html> 

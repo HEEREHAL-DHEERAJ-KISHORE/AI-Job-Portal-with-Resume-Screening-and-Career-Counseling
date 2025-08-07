@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Dashboard - AI Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-robot me-2"></i>AI Job Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    <i class="fas fa-user me-1"></i>Welcome, <span id="userName">Job Seeker</span>
+                </span>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Welcome Section -->
+            <div class="col-12 mb-4">
+                <div class="card shadow border-0">
+                    <div class="card-body p-4">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <h2 class="fw-bold text-primary mb-2">
+                                    <i class="fas fa-user-tie me-2"></i>Welcome to Your Dashboard
+                                </h2>
+                                <p class="text-muted mb-0">Find your dream job with AI-powered recommendations</p>
+                            </div>
+                            <div class="col-md-4 text-md-end">
+                                <button class="btn btn-primary" onclick="window.location.href='/upload_resume'">
+                                    <i class="fas fa-upload me-2"></i>Upload Resume
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-search me-2"></i>Find Jobs
+                        </h5>
+                        <p class="card-text">Browse available job opportunities and apply with one click.</p>
+                        <button class="btn btn-outline-primary" onclick="window.location.href='/jobs'">
+                            <i class="fas fa-search me-1"></i>Browse Jobs
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-brain me-2"></i>AI Analysis
+                        </h5>
+                        <p class="card-text">Get AI-powered resume analysis and career guidance.</p>
+                        <button class="btn btn-outline-primary" onclick="window.location.href='/resume_analysis'">
+                            <i class="fas fa-brain me-1"></i>Analyze Resume
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-body p-4">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-chart-line me-2"></i>Career Insights
+                        </h5>
+                        <p class="card-text">View your application history and career progress.</p>
+                        <button class="btn btn-outline-primary" onclick="window.location.href='/career_insights'">
+                            <i class="fas fa-chart-line me-1"></i>View Insights
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Applications -->
+            <div class="col-md-8 mb-4">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-clock me-2"></i>Recent Applications
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center py-4">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">No applications yet. Start by browsing available jobs!</p>
+                            <button class="btn btn-primary" onclick="window.location.href='/jobs'">
+                                <i class="fas fa-search me-1"></i>Find Jobs
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Summary -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-user me-2"></i>Profile Summary
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary rounded-circle p-3 me-3">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1" id="userDisplayName">Job Seeker</h6>
+                                <small class="text-muted" id="userEmail">user@example.com</small>
+                            </div>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <h6 class="text-primary mb-1">0</h6>
+                                <small class="text-muted">Applications</small>
+                            </div>
+                            <div class="col-6">
+                                <h6 class="text-primary mb-1">0</h6>
+                                <small class="text-muted">Interviews</small>
+                            </div>
+                        </div>
+                        <hr>
+                        <button class="btn btn-outline-primary btn-sm w-100" onclick="window.location.href='/profile'">
+                            <i class="fas fa-edit me-1"></i>Edit Profile
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap and Auth Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html> 
+</body>
+</html> 

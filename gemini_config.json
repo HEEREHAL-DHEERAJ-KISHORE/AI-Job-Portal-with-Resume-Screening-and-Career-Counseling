@@ -1,0 +1,6 @@
+{
+  "api_key": "AIzaSyBhaIyWZVBaz-O2B89psAt3nHOV37j3laA",
+  "model": "gemini-1.5-pro",
+  "max_tokens": 2048,
+  "temperature": 0.7
+}

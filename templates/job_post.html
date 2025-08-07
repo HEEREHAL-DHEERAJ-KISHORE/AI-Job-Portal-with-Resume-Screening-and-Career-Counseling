@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Job - AI Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-robot me-2"></i>AI Job Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/employer_dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/job_post">
+                            <i class="fas fa-plus me-1"></i>Post Job
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#applications">
+                            <i class="fas fa-users me-1"></i>Applications
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#analytics">
+                            <i class="fas fa-chart-bar me-1"></i>Analytics
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-building me-1"></i><span id="companyName">Company</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-building me-2"></i>Company Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0">
+                        <h2 class="fw-bold text-primary mb-0">
+                            <i class="fas fa-plus me-2"></i>Post a New Job
+                        </h2>
+                        <p class="text-muted mb-0 mt-2">Create an attractive job posting to find the best candidates</p>
+                    </div>
+                    <div class="card-body">
+                        <form id="jobPostForm">
+                            <!-- Basic Information -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <h5 class="fw-bold text-primary mb-3">
+                                        <i class="fas fa-info-circle me-2"></i>Basic Information
+                                    </h5>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="jobTitle" class="form-label">Job Title *</label>
+                                    <input type="text" class="form-control" id="jobTitle" required placeholder="e.g., Senior Software Engineer">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="companyName" class="form-label">Company Name *</label>
+                                    <input type="text" class="form-control" id="companyName" required placeholder="Your company name">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="jobLocation" class="form-label">Location *</label>
+                                    <input type="text" class="form-control" id="jobLocation" required placeholder="e.g., Remote, New York, NY">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="jobType" class="form-label">Job Type *</label>
+                                    <select class="form-select" id="jobType" required>
+                                        <option value="">Select job type</option>
+                                        <option value="full-time">Full-time</option>
+                                        <option value="part-time">Part-time</option>
+                                        <option value="contract">Contract</option>
+                                        <option value="internship">Internship</option>
+                                        <option value="freelance">Freelance</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="experienceLevel" class="form-label">Experience Level *</label>
+                                    <select class="form-select" id="experienceLevel" required>
+                                        <option value="">Select experience level</option>
+                                        <option value="entry">Entry Level (0-2 years)</option>
+                                        <option value="mid">Mid Level (3-5 years)</option>
+                                        <option value="senior">Senior Level (6+ years)</option>
+                                        <option value="lead">Lead/Manager</option>
+                                        <option value="executive">Executive</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="salaryRange" class="form-label">Salary Range</label>
+                                    <input type="text" class="form-control" id="salaryRange" placeholder="e.g., $80,000 - $120,000">
+                                </div>
+                            </div>
+
+                            <!-- Job Description -->
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="fw-bold text-primary mb-0">
+                                        <i class="fas fa-file-alt me-2"></i>Job Description
+                                    </h5>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" id="aiSuggestBtn">
+                                        <i class="fas fa-magic me-2"></i>AI Suggestions
+                                    </button>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="jobDescription" class="form-label">Job Description *</label>
+                                    <textarea class="form-control" id="jobDescription" rows="6" required placeholder="Describe the role, responsibilities, and what you're looking for in a candidate..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="jobResponsibilities" class="form-label">Key Responsibilities</label>
+                                    <textarea class="form-control" id="jobResponsibilities" rows="4" placeholder="List the main responsibilities for this role..."></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="jobBenefits" class="form-label">Benefits & Perks</label>
+                                    <textarea class="form-control" id="jobBenefits" rows="3" placeholder="List the benefits and perks you offer..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Requirements -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold text-primary mb-3">
+                                    <i class="fas fa-list-check me-2"></i>Requirements & Skills
+                                </h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="requiredSkills" class="form-label">Required Skills *</label>
+                                        <textarea class="form-control" id="requiredSkills" rows="4" required placeholder="List the essential skills and technologies required..."></textarea>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="preferredSkills" class="form-label">Preferred Skills</label>
+                                        <textarea class="form-control" id="preferredSkills" rows="4" placeholder="List any preferred or nice-to-have skills..."></textarea>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="education" class="form-label">Education Requirements</label>
+                                        <select class="form-select" id="education">
+                                            <option value="">Select education level</option>
+                                            <option value="high-school">High School</option>
+                                            <option value="associate">Associate's Degree</option>
+                                            <option value="bachelor">Bachelor's Degree</option>
+                                            <option value="master">Master's Degree</option>
+                                            <option value="phd">PhD</option>
+                                            <option value="none">No specific requirement</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="certifications" class="form-label">Certifications</label>
+                                        <input type="text" class="form-control" id="certifications" placeholder="e.g., AWS, PMP, CISSP">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Information -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold text-primary mb-3">
+                                    <i class="fas fa-cog me-2"></i>Additional Information
+                                </h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="applicationDeadline" class="form-label">Application Deadline</label>
+                                        <input type="date" class="form-control" id="applicationDeadline">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="startDate" class="form-label">Expected Start Date</label>
+                                        <input type="date" class="form-control" id="startDate">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="contactEmail" class="form-label">Contact Email *</label>
+                                    <input type="email" class="form-control" id="contactEmail" required placeholder="hr@company.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="applicationInstructions" class="form-label">Application Instructions</label>
+                                    <textarea class="form-control" id="applicationInstructions" rows="3" placeholder="Any specific instructions for applicants..."></textarea>
+                                </div>
+                            </div>
+
+                            <!-- AI Features -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold text-primary mb-3">
+                                    <i class="fas fa-robot me-2"></i>AI-Powered Features
+                                </h5>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="enableAIScreening" checked>
+                                            <label class="form-check-label" for="enableAIScreening">
+                                                Enable AI Resume Screening
+                                            </label>
+                                        </div>
+                                        <small class="text-muted">Automatically screen resumes using AI</small>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="enableSkillMatching" checked>
+                                            <label class="form-check-label" for="enableSkillMatching">
+                                                Enable Skill Matching
+                                            </label>
+                                        </div>
+                                        <small class="text-muted">Match candidates based on skills</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Buttons -->
+                            <div class="d-flex gap-3">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Post Job
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-lg" id="saveDraftBtn">
+                                    <i class="fas fa-save me-2"></i>Save as Draft
+                                </button>
+                                <button type="button" class="btn btn-outline-primary btn-lg" id="previewBtn">
+                                    <i class="fas fa-eye me-2"></i>Preview
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Suggestions Modal -->
+    <div class="modal fade" id="aiSuggestionsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">AI Job Description Suggestions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="aiJobTitle" class="form-label">Job Title for AI Analysis</label>
+                        <input type="text" class="form-control" id="aiJobTitle" placeholder="Enter job title to get AI suggestions">
+                    </div>
+                    <div class="mb-3">
+                        <label for="aiIndustry" class="form-label">Industry</label>
+                        <select class="form-select" id="aiIndustry">
+                            <option value="">Select industry</option>
+                            <option value="technology">Technology</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="finance">Finance</option>
+                            <option value="education">Education</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="sales">Sales</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="generateSuggestionsBtn">
+                        <i class="fas fa-magic me-2"></i>Generate Suggestions
+                    </button>
+                    <div id="aiSuggestions" class="mt-3">
+                        <!-- AI suggestions will be displayed here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="applySuggestionsBtn">
+                        <i class="fas fa-check me-2"></i>Apply Suggestions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal fade" id="previewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Job Posting Preview</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="jobPreview">
+                        <!-- Job preview will be displayed here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="postFromPreviewBtn">
+                        <i class="fas fa-paper-plane me-2"></i>Post Job
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap and Job Post Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/job_post.js') }}"></script>
+</body>
+</html> 

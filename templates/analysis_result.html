@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - AI Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-robot me-2"></i>AI Job Portal
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/resume_upload">
+                            <i class="fas fa-file-upload me-1"></i>Resume Analysis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/career_counseling">
+                            <i class="fas fa-brain me-1"></i>Career Guidance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/job_listings">
+                            <i class="fas fa-search me-1"></i>Find Jobs
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user me-1"></i><span id="userName">User</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-user-edit me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h2 class="fw-bold text-primary mb-0">
+                                    <i class="fas fa-chart-line me-2"></i>Resume Analysis Results
+                                </h2>
+                                <p class="text-muted mb-0 mt-2">AI-powered insights to improve your resume</p>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-primary" onclick="window.print()">
+                                    <i class="fas fa-print me-2"></i>Print Report
+                                </button>
+                                <button class="btn btn-outline-success" onclick="saveAnalysis()">
+                                    <i class="fas fa-save me-2"></i>Save Analysis
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Overall Score -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card border-0 bg-primary text-white text-center">
+                                    <div class="card-body">
+                                        <h3 class="fw-bold mb-2" id="overallScore">8.5</h3>
+                                        <p class="mb-0">Overall Score</p>
+                                        <div class="progress mt-2" style="height: 8px;">
+                                            <div class="progress-bar bg-white" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card border-0 bg-light">
+                                            <div class="card-body text-center">
+                                                <h4 class="fw-bold text-success" id="strengthsCount">5</h4>
+                                                <p class="mb-0 text-muted">Strengths Identified</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card border-0 bg-light">
+                                            <div class="card-body text-center">
+                                                <h4 class="fw-bold text-warning" id="improvementsCount">3</h4>
+                                                <p class="mb-0 text-muted">Areas to Improve</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Analysis -->
+                        <div class="row">
+                            <!-- Strengths -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-success mb-0">
+                                            <i class="fas fa-check-circle me-2"></i>Strengths
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="strengthsList">
+                                            <!-- Strengths will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Areas for Improvement -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-warning mb-0">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>Areas for Improvement
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="improvementsList">
+                                            <!-- Improvements will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Extracted Skills -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-info mb-0">
+                                            <i class="fas fa-tags me-2"></i>Skills Identified
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="extractedSkillsList">
+                                            <!-- Skills will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Missing Skills -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-danger mb-0">
+                                            <i class="fas fa-plus-circle me-2"></i>Recommended Skills
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="missingSkillsList">
+                                            <!-- Missing skills will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Career Suggestions -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-primary mb-0">
+                                            <i class="fas fa-road me-2"></i>Career Path Suggestions
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="careerSuggestionsList">
+                                            <!-- Career suggestions will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recommendations -->
+                            <div class="col-md-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-dark mb-0">
+                                            <i class="fas fa-lightbulb me-2"></i>Specific Recommendations
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="recommendationsList">
+                                            <!-- Recommendations will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Plan -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card border-0 shadow-sm">
+                                    <div class="card-header bg-white border-0">
+                                        <h5 class="fw-bold text-primary mb-0">
+                                            <i class="fas fa-tasks me-2"></i>Action Plan
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="actionPlan">
+                                            <!-- Action plan will be displayed here -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Next Steps -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <div class="card border-0 bg-primary text-white">
+                                    <div class="card-body text-center">
+                                        <h4 class="fw-bold mb-3">Ready to Take Action?</h4>
+                                        <p class="mb-4">Use these insights to improve your resume and advance your career</p>
+                                        <div class="d-flex gap-3 justify-content-center">
+                                            <a href="/career_counseling" class="btn btn-light">
+                                                <i class="fas fa-brain me-2"></i>Get Career Guidance
+                                            </a>
+                                            <a href="/job_listings" class="btn btn-outline-light">
+                                                <i class="fas fa-search me-2"></i>Find Jobs
+                                            </a>
+                                            <a href="/resume_upload" class="btn btn-outline-light">
+                                                <i class="fas fa-upload me-2"></i>Upload New Resume
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap and Analysis Result Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/analysis_result.js') }}"></script>
+</body>
+</html> 
