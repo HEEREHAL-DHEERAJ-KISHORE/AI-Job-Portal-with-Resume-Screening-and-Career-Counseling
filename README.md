@@ -282,7 +282,7 @@ This project is created for educational purposes and the IBM Hackathon.
 
 **Contributors:**
 - H. Dheeraj Kishore
-- [Your Team Members]
+- Manikant Sharma
 
 **Institution:**
 Department of CSE, Kalasalingam Academy of Research and Education
@@ -290,8 +290,7 @@ Department of CSE, Kalasalingam Academy of Research and Education
 ## 📞 Contact
 
 For queries or support:
-- Email: [your-email]
-- GitHub: [your-github]
+- Email: dheeru1102@gmail.com
 
 ## 🔮 Future Enhancements
 
