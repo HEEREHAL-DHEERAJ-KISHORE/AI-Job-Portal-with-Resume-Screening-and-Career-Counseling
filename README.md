@@ -1,4 +1,4 @@
-# AI Job Portal - Smart Career Solutions
+# AI Job Portal with Resume Screening & Career Counseling
 
 A comprehensive AI-powered job portal that provides intelligent resume analysis, career counseling, and job matching using modern AI/ML technologies.
 
