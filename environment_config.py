@@ -19,15 +19,9 @@ def setup_environment():
     os.environ['PORT'] = '5000'
     os.environ['HOST'] = '0.0.0.0'
     
-    # Firebase Configuration
-    os.environ['FIREBASE_PROJECT_ID'] = 'ai-job-portal-91f43'
-    os.environ['FIREBASE_API_KEY'] = 'AIzaSyBhaIyWZVBaz-O2B89psAt3nHOV37j3laA'
-    os.environ['FIREBASE_AUTH_DOMAIN'] = 'ai-job-portal-91f43.firebaseapp.com'
-    os.environ['FIREBASE_STORAGE_BUCKET'] = 'ai-job-portal-91f43.appspot.com'
-    os.environ['FIREBASE_MESSAGING_SENDER_ID'] = '104001042301654403532'
-    os.environ['FIREBASE_APP_ID'] = '1:104001042301654403532:web:ai-job-portal-web-app'
-    os.environ['FIREBASE_DATABASE_URL'] = 'https://ai-job-portal-91f43-default-rtdb.firebaseio.com'
-    os.environ['FIREBASE_SERVICE_ACCOUNT_PATH'] = 'firebase-service-account.json'
+    # Application Configuration
+    os.environ['APP_NAME'] = 'AI Job Portal'
+    os.environ['APP_VERSION'] = '1.0.0'
     
     # Google Gemini API Configuration
     os.environ['GEMINI_API_KEY'] = 'AIzaSyBhaIyWZVBaz-O2B89psAt3nHOV37j3laA'
@@ -312,4 +306,4 @@ def main():
     print("   • Directories: uploads/, logs/, ml_models/, nltk_data/")
 
 if __name__ == "__main__":
-    main() 
+    main()

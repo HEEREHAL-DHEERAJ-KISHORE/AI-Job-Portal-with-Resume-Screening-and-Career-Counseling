@@ -26,7 +26,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" href="/resume_upload">
+                        <a class="nav-link active" href="https://resume-h6f6bhl8fyzthhwgoazt4u.streamlit.app/">
                             <i class="fas fa-file-upload me-1"></i>Resume Analysis
                         </a>
                     </li>
@@ -74,6 +74,16 @@
                         <div id="uploadSection">
                             <div class="row justify-content-center">
                                 <div class="col-md-8">
+                                    <div class="alert alert-info mb-4" role="alert">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <strong>Redirecting to our new Streamlit Resume Analyzer...</strong>
+                                        <p class="mb-0 mt-2">If you are not redirected automatically, please click the button below:</p>
+                                    </div>
+                                    <div class="text-center mb-4">
+                                        <a href="https://resume-h6f6bhl8fyzthhwgoazt4u.streamlit.app/" class="btn btn-primary btn-lg">
+                                            <i class="fas fa-external-link-alt me-2"></i>Go to Streamlit Resume Analyzer
+                                        </a>
+                                    </div>
                                     <div class="upload-area border-2 border-dashed border-primary rounded p-5 text-center" id="uploadArea">
                                         <i class="fas fa-cloud-upload-alt fa-3x text-primary mb-3"></i>
                                         <h4 class="fw-bold mb-3">Upload Your Resume</h4>
@@ -197,4 +207,4 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="{{ url_for('static', filename='js/resume_upload.js') }}"></script>
 </body>
-</html> 
+</html>

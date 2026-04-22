@@ -297,7 +297,34 @@ function manageCompanyProfile() {
 
 // Enable AI screening
 function enableAIScreening() {
-    showInfo('AI screening enabled! Applications will now be automatically screened.');
+    try {
+        // Call the Gemini API to enable AI screening
+        fetch('/api/enable_ai_screening', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                enabled: true
+            })
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Failed to enable AI screening');
+            }
+            return response.json();
+        })
+        .then(data => {
+            showSuccess('AI screening enabled! Applications will now be automatically screened using Gemini AI.');
+        })
+        .catch(error => {
+            console.error('Error enabling AI screening:', error);
+            showError('Error enabling AI screening: ' + error.message);
+        });
+    } catch (error) {
+        console.error('Error enabling AI screening:', error);
+        showError('Error enabling AI screening: ' + error.message);
+    }
 }
 
 // Show success message
@@ -325,4 +352,4 @@ function showInfo(message) {
     } else {
         alert(message);
     }
-} 
+}

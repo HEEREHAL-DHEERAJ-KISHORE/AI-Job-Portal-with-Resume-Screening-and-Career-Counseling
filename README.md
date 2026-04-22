@@ -18,10 +18,10 @@ This project is a submission for the IBM Hackathon (Problem Code: P-005) that cr
 |-----------|------------|
 | **Frontend** | HTML5, Bootstrap 5, JavaScript (ES6+) |
 | **Backend** | Python Flask |
-| **Authentication** | Firebase Authentication |
+| **Authentication** | Local storage (demo mode) |
 | **AI/ML** | Google Gemini API, spaCy NLP |
 | **Document Processing** | PyPDF2, python-docx |
-| **Database** | Firebase Firestore (optional) |
+| **Database** | In-memory data structures (demo mode) |
 | **Styling** | Custom CSS, Font Awesome Icons |
 
 ## 📁 Project Structure
@@ -29,7 +29,10 @@ This project is a submission for the IBM Hackathon (Problem Code: P-005) that cr
 ```
 AI JOB PORTAL/
 ├── app.py                          # Main Flask application
-├── requirements.txt                 # Python dependencies
+├── environment_config.py           # Environment configuration
+├── gemini_config.json              # Gemini API configuration
+├── gemini_prompts.py              # Centralized AI prompts
+├── requirements.txt                # Python dependencies
 ├── Readme.ini                      # Project specifications
 ├── README.md                       # This file
 ├── templates/                      # HTML templates
@@ -39,24 +42,25 @@ AI JOB PORTAL/
 │   ├── dashboard.html              # User dashboard
 │   ├── resume_upload.html          # Resume analysis page
 │   ├── career_counseling.html      # Career guidance
-│   ├── job_listings.html          # Job search
+│   ├── job_matching.html           # Job matching page
+│   ├── job_listings.html           # Job search
 │   ├── employer_dashboard.html     # Employer dashboard
-│   ├── job_post.html              # Job posting form
-│   └── analysis_result.html       # Analysis results
-└── static/                        # Static assets
+│   ├── job_post.html               # Job posting form
+│   └── analysis_result.html        # Analysis results
+└── static/                         # Static assets
     ├── css/
-    │   └── style.css              # Custom styles
+    │   └── style.css               # Custom styles
     └── js/
-        ├── firebase_config.js     # Firebase configuration
-        ├── auth.js                # Authentication logic
-        ├── main.js                # General utilities
-        ├── dashboard.js           # Dashboard functionality
-        ├── resume_upload.js       # Resume upload logic
-        ├── career_counseling.js   # Career counseling
-        ├── job_listings.js        # Job search logic
-        ├── employer_dashboard.js  # Employer dashboard
-        ├── job_post.js            # Job posting
-        └── analysis_result.js     # Analysis display
+        ├── auth.js                 # Authentication logic (localStorage)
+        ├── main.js                 # General utilities
+        ├── dashboard.js            # Dashboard functionality
+        ├── resume_upload.js        # Resume upload logic
+        ├── career_counseling.js    # Career counseling
+        ├── job_matching.js         # Job matching functionality
+        ├── job_listings.js         # Job search logic
+        ├── employer_dashboard.js   # Employer dashboard
+        ├── job_post.js             # Job posting
+        └── analysis_result.js      # Analysis display
 ```
 
 ## 🔑 Key Features
@@ -75,12 +79,14 @@ AI JOB PORTAL/
 - Industry trend analysis
 - 6-month action plans
 
-### 🔍 Smart Job Search
+### 🔍 Smart Job Search & Matching
 - Browse comprehensive job listings
-- AI-powered job matching
+- AI-powered job matching with Gemini API
+- Resume-to-job description compatibility analysis
+- Skill gap identification
+- Personalized improvement recommendations
 - One-click application system
 - Application tracking dashboard
-- Job alerts and notifications
 
 ### 🏢 Employer Portal
 - Post job listings with detailed requirements
@@ -89,11 +95,12 @@ AI JOB PORTAL/
 - Application management system
 - Analytics and insights
 
-### 🔐 Secure Authentication
-- Firebase Authentication integration
-- Email/password authentication
+### 🔐 Authentication (Demo Mode)
+- Simple localStorage-based authentication
+- Email/password authentication simulation
 - Session management
 - Role-based access (Job Seeker/Employer)
+- Easy to replace with a production authentication system
 
 ## ⚙️ Setup Instructions
 
@@ -127,33 +134,20 @@ pip install -r requirements.txt
 python -m spacy download en_core_web_sm
 ```
 
-### 5. Environment Variables
-Create a `.env` file in the root directory:
-```env
-SECRET_KEY=your-secret-key-here
-GEMINI_API_KEY=your-gemini-api-key
-FIREBASE_API_KEY=your-firebase-api-key
-FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
-FIREBASE_PROJECT_ID=your-project-id
-FIREBASE_STORAGE_BUCKET=your-project.appspot.com
-FIREBASE_MESSAGING_SENDER_ID=your-sender-id
-FIREBASE_APP_ID=your-app-id
+### 5. Environment Configuration
+Create a `gemini_config.json` file in the root directory:
+```json
+{
+  "api_key": "your-gemini-api-key-here"
+}
 ```
 
-### 6. Firebase Setup
-1. Go to [Firebase Console](https://console.firebase.google.com/)
-2. Create a new project
-3. Enable Authentication → Email/Password
-4. Add your web app and get the configuration
-5. Update `static/js/firebase_config.js` with your Firebase config
-6. Download service account key and save as `firebase-service-account.json`
-
-### 7. Gemini API Setup
+### 6. Gemini API Setup
 1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
 2. Create an API key
-3. Add it to your `.env` file
+3. Add it to your `gemini_config.json` file
 
-### 8. Run the Application
+### 7. Run the Application
 ```bash
 python app.py
 ```
@@ -178,7 +172,13 @@ The application will be available at `http://localhost:5000`
    - Receive personalized recommendations
    - Get skill development suggestions
 
-4. **Job Search**
+4. **Job Matching**
+   - Enter your resume text and a job description
+   - Get compatibility analysis with match percentage
+   - View matching skills and identify skill gaps
+   - Receive personalized improvement recommendations
+
+5. **Job Search**
    - Browse available job listings
    - Use filters to find relevant positions
    - Apply directly through the portal
@@ -191,6 +191,8 @@ The application will be available at `http://localhost:5000`
 
 2. **Post Jobs**
    - Use the job posting form
+   - Enable AI screening powered by Gemini
+   - Set custom screening criteria
    - Add detailed requirements and descriptions
    - Enable AI-powered screening options
 
@@ -207,11 +209,15 @@ The application will be available at `http://localhost:5000`
 ### Career Guidance
 - `POST /api/career_guidance` - Get personalized career advice
 
+### Job Matching
+- `POST /api/job_matching` - Match resume with job description
+
 ### Job Management
 - `GET /api/jobs` - Get all job listings
 - `POST /api/post_job` - Post new job listing
 - `POST /api/apply_job` - Apply for a job
 - `GET /api/applications` - Get applications (employer)
+- `POST /api/enable_ai_screening` - Enable/configure AI screening for jobs
 
 ## 🎨 UI/UX Features
 
@@ -223,10 +229,10 @@ The application will be available at `http://localhost:5000`
 
 ## 🔒 Security Features
 
-- **Firebase Authentication**: Secure user authentication
+- **Demo Authentication**: Simple localStorage-based authentication (for demo purposes)
 - **Input Validation**: Both client and server-side validation
 - **CORS Protection**: Cross-origin request handling
-- **Environment Variables**: Secure configuration management
+- **Environment Configuration**: Secure configuration management
 - **File Upload Security**: Secure file handling and validation
 
 ## 🧪 Testing
@@ -256,7 +262,7 @@ python app.py
 ### Production Deployment
 1. Set up a production server (Heroku, AWS, etc.)
 2. Configure environment variables
-3. Set up Firebase project for production
+3. Set up a production authentication system (if needed)
 4. Deploy using your preferred platform
 
 ## 🤝 Contributing
@@ -297,7 +303,11 @@ For queries or support:
 - **Mobile App**: Native mobile application
 - **Multi-language Support**: Internationalization
 - **Advanced AI Features**: More sophisticated AI algorithms
+- **Interview Simulation**: AI-powered mock interviews
+- **Skill Development Tracking**: AI-recommended learning paths
+- **Salary Prediction**: ML-based salary estimation
+- **Industry Trend Analysis**: AI-powered market insights
 
 ---
 
-**Note**: This project demonstrates the integration of modern web technologies with AI/ML capabilities to create a comprehensive job portal solution. The code is well-structured, documented, and ready for further development and deployment. 
+**Note**: This project demonstrates the integration of modern web technologies with AI/ML capabilities to create a comprehensive job portal solution. The code is well-structured, documented, and ready for further development and deployment.

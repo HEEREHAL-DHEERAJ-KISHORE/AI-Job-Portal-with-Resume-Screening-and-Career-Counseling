@@ -42,7 +42,7 @@ async function handleCareerGuidance(e) {
     }
     
     try {
-        showLoading('Generating personalized career guidance...');
+        showLoading('Generating personalized career guidance using Gemini AI...');
         
         const response = await fetch('/api/career_guidance', {
             method: 'POST',
@@ -58,6 +58,10 @@ async function handleCareerGuidance(e) {
         
         const guidance = await response.json();
         
+        if (guidance.error) {
+            throw new Error(guidance.error);
+        }
+        
         // Display guidance results
         displayGuidanceResults(guidance);
         
@@ -65,7 +69,7 @@ async function handleCareerGuidance(e) {
         
     } catch (error) {
         console.error('Error getting career guidance:', error);
-        showError('Error generating career guidance. Please try again.');
+        showError('Error generating career guidance: ' + error.message);
         hideLoading();
     }
 }
@@ -291,4 +295,4 @@ function showError(message) {
     } else {
         alert(message);
     }
-} 
+}

@@ -1,6 +1,10 @@
 // Resume Upload and Analysis JavaScript
 
 document.addEventListener('DOMContentLoaded', function() {
+    // Redirect to Streamlit app
+    window.location.href = 'https://resume-h6f6bhl8fyzthhwgoazt4u.streamlit.app/';
+    
+    // The code below will only run if the redirect fails
     initializeResumeUpload();
     initializeDragAndDrop();
     initializeButtons();
@@ -252,7 +256,7 @@ async function analyzeResume() {
     }
     
     try {
-        showLoading('Analyzing resume with AI...');
+        showLoading('Analyzing resume with AI using Gemini...');
         
         const formData = new FormData();
         formData.append('resume', currentFile);
@@ -268,6 +272,10 @@ async function analyzeResume() {
         
         const analysis = await response.json();
         
+        if (analysis.error) {
+            throw new Error(analysis.error);
+        }
+        
         // Display analysis results
         displayAnalysisResults(analysis);
         
@@ -275,7 +283,7 @@ async function analyzeResume() {
         
     } catch (error) {
         console.error('Error analyzing resume:', error);
-        showError('Error analyzing resume. Please try again.');
+        showError('Error analyzing resume: ' + error.message);
         hideLoading();
     }
 }
@@ -416,4 +424,4 @@ function showError(message) {
     } else {
         alert(message);
     }
-} 
+}

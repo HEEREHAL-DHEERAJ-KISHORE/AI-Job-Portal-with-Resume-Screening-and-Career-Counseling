@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - AI Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <!-- Chart.js for analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-light">
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-robot me-2"></i>AI Job Portal
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text me-3">
+                    <i class="fas fa-building me-1"></i>Welcome, <span id="userName">Employer</span>
+                </span>
+                <button class="btn btn-outline-light" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="container mt-4">
+        <div class="row">
+            <!-- Header -->
+            <div class="col-12 mb-4">
+                <div class="card shadow border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h2 class="fw-bold text-primary mb-2">
+                                    <i class="fas fa-chart-bar me-2"></i>Analytics Dashboard
+                                </h2>
+                                <p class="text-muted mb-0">View job posting analytics and candidate insights</p>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline-primary me-2" onclick="window.location.href='/employer_dashboard'">
+                                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                                </button>
+                                <button class="btn btn-outline-primary" id="exportReportBtn">
+                                    <i class="fas fa-file-export me-1"></i>Export Report
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="col-12 mb-4">
+                <div class="row">
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                                    <i class="fas fa-briefcase fa-2x text-primary"></i>
+                                </div>
+                                <h3 class="fw-bold text-primary mb-1" id="totalJobs">3</h3>
+                                <p class="text-muted mb-0">Active Jobs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                                    <i class="fas fa-users fa-2x text-success"></i>
+                                </div>
+                                <h3 class="fw-bold text-success mb-1" id="totalApplications">15</h3>
+                                <p class="text-muted mb-0">Total Applications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="bg-info bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                                    <i class="fas fa-eye fa-2x text-info"></i>
+                                </div>
+                                <h3 class="fw-bold text-info mb-1" id="totalViews">45</h3>
+                                <p class="text-muted mb-0">Job Views</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4 mb-md-0">
+                        <div class="card shadow border-0 h-100">
+                            <div class="card-body p-4 text-center">
+                                <div class="bg-warning bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
+                                    <i class="fas fa-percentage fa-2x text-warning"></i>
+                                </div>
+                                <h3 class="fw-bold text-warning mb-1" id="conversionRate">33%</h3>
+                                <p class="text-muted mb-0">Conversion Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications by Job -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-chart-pie me-2"></i>Applications by Job
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="applicationsByJobChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications by Status -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-chart-pie me-2"></i>Applications by Status
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="applicationsByStatusChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Applications Over Time -->
+            <div class="col-12 mb-4">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-chart-line me-2"></i>Applications Over Time
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="applicationsTimelineChart" height="300"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Score Distribution -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-chart-bar me-2"></i>AI Score Distribution
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="aiScoreChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Skills -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow border-0 h-100">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-chart-bar me-2"></i>Top Skills Among Applicants
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="topSkillsChart" height="250"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights -->
+            <div class="col-12 mb-4">
+                <div class="card shadow border-0">
+                    <div class="card-header bg-white border-0">
+                        <h5 class="mb-0 text-primary">
+                            <i class="fas fa-robot me-2"></i>AI Insights
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-primary">
+                            <i class="fas fa-lightbulb me-2"></i><strong>Insight:</strong> Based on application patterns, the Software Engineer position is attracting the most qualified candidates with an average AI match score of 88.5%.
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-lightbulb me-2"></i><strong>Insight:</strong> The Data Scientist role has a high application rate but lower match scores. Consider revising the job requirements to better target qualified candidates.
+                        </div>
+                        <div class="alert alert-warning">
+                            <i class="fas fa-lightbulb me-2"></i><strong>Insight:</strong> Frontend Developer applications show a skills gap in React experience. Consider offering training or adjusting requirements.
+                        </div>
+                        <div class="alert alert-success">
+                            <i class="fas fa-lightbulb me-2"></i><strong>Recommendation:</strong> Based on current application quality, we recommend proceeding with interviews for the top 3 Software Engineer candidates.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap and Auth Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+</body>
+</html>
